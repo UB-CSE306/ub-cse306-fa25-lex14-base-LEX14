@@ -52,6 +52,7 @@ int schemeValidator(char scheme[]) {
     if (!isAlpha(charatzero)) return -1;
 
     bool u = high(charatzero);
+    bool l = low(charatzero);
 
     for (int i = 1; scheme[i] != '\0'; i++) 
     {
