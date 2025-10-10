@@ -23,6 +23,11 @@ schemeValidatorTests.o: schemeValidatorTests.c schemeValidator.h
 tests:  schemeValidator.o schemeValidatorTests.o
 	$(CC) $(DEBUG) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o tests schemeValidator.o schemeValidatorTests.o -lcriterion -lgcov
 
+coverage:
+	./tests -q || true
+	gcov schemeValidator.c
+
+
 .PHONY: clean info
 clean:
 	rm -rf tests *~ *.o *.xml *.gc?? *.dSYM 
