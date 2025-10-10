@@ -63,7 +63,9 @@ int schemeValidator(char scheme[]) {
         if (high(c)) u = true;
     }
 
-    return u ? 1 : 0;
+    // return u ? 1 : 0;
+    return (l && u) ? 1 : 0;
+
 }
 
 

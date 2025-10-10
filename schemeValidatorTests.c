@@ -81,7 +81,7 @@ Test(seeifcorrect, theTails)
     cr_expect_eq(schemeValidator("h-"), 0);
     cr_expect_eq(schemeValidator("h."), 0);
     cr_expect_eq(schemeValidator("H+.-9a"), 1); 
-    cr_expect_eq(schemeValidator("H+.-9A"), 1);
+    cr_expect_eq(schemeValidator("H+.-9A"), 0);
     cr_expect_eq(schemeValidator("H+.-9"), 0);  
 
 }
@@ -130,14 +130,14 @@ Test(behav, checkforNULL)
 Test(behav, checkforany_uppercase) 
 {
   cr_assert_eq(schemeValidator("hTtP"), 1);
-  cr_assert_eq(schemeValidator("HTTP"), 1);
+  cr_assert_eq(schemeValidator("HTTP"), 0);
   cr_assert_eq(schemeValidator("MailTo"), 1);
 }
 
 Test(behav, seetheTail) 
 {
   cr_assert_eq(schemeValidator("a+.-0"), 0);
-  cr_assert_eq(schemeValidator("Z-9."), 1);
+  cr_assert_eq(schemeValidator("Z-9."), 0);
 }
 
 
