@@ -12,7 +12,8 @@ ifeq ($(OS), Linux)
   CC := gcc
 endif
 
-CFLAGS := -g -Wall -O0 -fprofile-arcs -ftest-coverage -std=c11
+# CFLAGS := -g -Wall -O0 -fprofile-arcs -ftest-coverage -std=c11
+CFLAGS := -g -Wall -Wextra -Werror -O0 -fprofile-arcs -ftest-coverage -std=c11
 
 schemeValidator.o: schemeValidator.c schemeValidator.h
 	$(CC) $(CFLAGS) -c schemeValidator.c
