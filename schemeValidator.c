@@ -48,10 +48,10 @@ bool isSpecial(char c)
 int schemeValidator(char scheme[]) {
     if (scheme == NULL || scheme[0] == '\0') return -1;
 
-    char char0 = scheme[0];
-    if (!isAlpha(c0)) return -1;
+    char charatzero = scheme[0];
+    if (!isAlpha(charatzero)) return -1;
 
-    bool u = high(c0);
+    bool u = high(charatzero);
 
     for (int i = 1; scheme[i] != '\0'; i++) 
     {
