@@ -25,25 +25,45 @@ bool isSpecial(char c)
     return (c == '+' || c == '-' || c == '.');
 }
 
-int schemeValidator(char scheme[]) 
-{
+// int schemeValidator(char scheme[]) 
+// {
+//     if (scheme == NULL || scheme[0] == '\0') return -1;
+//     char c0 = scheme[0];
+//     if (!isAlpha(c0)) return -1;
+//     bool l = low(c0);
+//     bool u = high(c0);
+//     for (int i = 1; scheme[i] != '\0'; i++)
+//      {
+//         char c = scheme[i];
+//         if (!(isAlpha(c) || isDigit(c) || isSpecial(c)))
+//          {
+//             return -1;
+//         }
+//         if (low(c)) l = true;
+//         if (high(c)) u = true;
+//     }
+//     return (l && u) ? 1 : 0;
+// }
+
+int schemeValidator(char scheme[]) {
     if (scheme == NULL || scheme[0] == '\0') return -1;
-    char c0 = scheme[0];
+
+    char char0 = scheme[0];
     if (!isAlpha(c0)) return -1;
-    bool l = low(c0);
+
     bool u = high(c0);
-    for (int i = 1; scheme[i] != '\0'; i++)
-     {
+
+    for (int i = 1; scheme[i] != '\0'; i++) 
+    {
         char c = scheme[i];
         if (!(isAlpha(c) || isDigit(c) || isSpecial(c)))
          {
             return -1;
         }
-        if (low(c)) l = true;
         if (high(c)) u = true;
     }
-    return (l && u) ? 1 : 0;
-}
 
+    return u ? 1 : 0;
+}
 
 
