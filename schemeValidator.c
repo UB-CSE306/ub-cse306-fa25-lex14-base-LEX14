@@ -1,4 +1,5 @@
 #include "schemeValidator.h"
+#include <stddef.h>   
 
 static inline bool low(char c) 
 { 
