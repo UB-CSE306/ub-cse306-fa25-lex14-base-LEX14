@@ -12,7 +12,8 @@ ifeq ($(OS), Linux)
   CC := gcc
 endif
 
-CFLAGS := -g -Wall -O0 -fprofile-arcs -ftest-coverage -std=c11
+# CFLAGS := -g -Wall -O0 -fprofile-arcs -ftest-coverage -std=c11
+CFLAGS := -g -Wall -Wextra -Werror -O0 -fprofile-arcs -ftest-coverage -std=c11
 
 schemeValidator.o: schemeValidator.c schemeValidator.h
 	$(CC) $(CFLAGS) -c schemeValidator.c
@@ -22,6 +23,11 @@ schemeValidatorTests.o: schemeValidatorTests.c schemeValidator.h
 
 tests:  schemeValidator.o schemeValidatorTests.o
 	$(CC) $(DEBUG) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o tests schemeValidator.o schemeValidatorTests.o -lcriterion -lgcov
+
+coverage:
+	./tests -q || true
+	gcov schemeValidator.c
+
 
 .PHONY: clean info
 clean:

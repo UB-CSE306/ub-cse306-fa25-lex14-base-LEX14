@@ -1,0 +1,26 @@
+# build
+*.o
+tests
+
+# coverage
+*.gcda
+*.gcno
+*.gcov
+*.info
+coverage*/
+*.lcov
+
+# reports / runners
+*.xml
+*.json
+*.tap
+gdb-session.txt
+
+# editor/OS cruft
+*~
+.DS_Store
+*.swp
+*.swo
+
+# NFS temp tempfiles
+.nfs*
